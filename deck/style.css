@@ -177,10 +177,10 @@ button:disabled {
 .slide {
   position: absolute;
   inset: 63px 0 60px 0;
-  padding: clamp(20px, 3vh, 44px) clamp(24px, 5vw, 84px);
+  padding: clamp(16px, 2.2vh, 36px) clamp(24px, 5vw, 84px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.28s ease, visibility 0.28s ease;
@@ -188,10 +188,10 @@ button:disabled {
   overflow-x: hidden;
   background-color: var(--bg);
   background-image:
-    radial-gradient(62% 58% at 94% 6%, rgba(20, 87, 214, 0.20) 0%, rgba(20, 87, 214, 0.07) 42%, transparent 74%),
-    radial-gradient(54% 52% at 6% 94%, rgba(20, 87, 214, 0.14) 0%, rgba(20, 87, 214, 0.04) 45%, transparent 74%),
-    radial-gradient(ellipse 62% 56% at 50% 50%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.18) 70%, transparent 100%),
-    radial-gradient(circle, rgba(17, 19, 24, 0.18) 1.4px, transparent 1.4px);
+    radial-gradient(62% 58% at 94% 6%, rgba(20, 87, 214, 0.12) 0%, rgba(20, 87, 214, 0.04) 42%, transparent 74%),
+    radial-gradient(54% 52% at 6% 94%, rgba(20, 87, 214, 0.085) 0%, rgba(20, 87, 214, 0.025) 45%, transparent 74%),
+    radial-gradient(ellipse 62% 56% at 50% 50%, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.20) 70%, transparent 100%),
+    radial-gradient(circle, rgba(17, 19, 24, 0.14) 1.3px, transparent 1.3px);
   background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
 }
 
@@ -203,10 +203,10 @@ button:disabled {
 .slide-inner {
   width: 100%;
   max-width: 1320px;
-  margin: 0 auto;
+  margin: auto;
   display: flex;
   flex-direction: column;
-  gap: clamp(16px, 2.4vh, 30px);
+  gap: clamp(12px, 1.9vh, 24px);
 }
 
 /* Editorial Section Numbering (Plain Typography — No Pills, No Dots) */
@@ -363,12 +363,17 @@ button:disabled {
   font-weight: 700;
   line-height: 1.3;
   color: var(--ink);
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .member-meta {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  margin-top: auto;
   font-family: var(--font-mono);
   font-size: 12px;
 }
@@ -657,8 +662,8 @@ button:disabled {
 }
 
 .compare-table th {
-  padding: clamp(13px, 1.7vh, 18px) clamp(14px, 1.8vw, 22px);
-  font-size: 13px;
+  padding: clamp(10px, 1.3vh, 15px) clamp(14px, 1.8vw, 22px);
+  font-size: 12.5px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -673,9 +678,9 @@ button:disabled {
 }
 
 .compare-table td {
-  padding: clamp(13px, 1.8vh, 20px) clamp(14px, 1.8vw, 22px);
-  font-size: clamp(14px, 1.2vw, 17px);
-  line-height: 1.45;
+  padding: clamp(9px, 1.35vh, 16px) clamp(14px, 1.8vw, 22px);
+  font-size: clamp(13.5px, 1.15vw, 16.5px);
+  line-height: 1.4;
   border-bottom: 1px solid var(--rule);
   vertical-align: top;
 }
@@ -713,10 +718,10 @@ button:disabled {
 }
 
 .val-cell {
-  padding: 12px 16px;
+  padding: clamp(9px, 1.2vh, 12px) 16px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 2px;
   border-right: 1px solid var(--rule);
 }
 
@@ -1158,11 +1163,14 @@ button:disabled {
   .member-name {
     font-size: 14px;
     line-height: 1.25;
+    min-height: 0;
+    display: block;
   }
   .member-meta {
     flex-direction: row;
     align-items: center;
     gap: 10px;
+    margin-top: 0;
     font-size: 12px;
   }
 
