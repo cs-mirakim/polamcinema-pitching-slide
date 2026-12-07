@@ -157,23 +157,6 @@
     demoVideo.addEventListener('ended', () => playOverlay.classList.remove('hidden'));
   }
 
-  // Temporary Background Demo Switcher (Clean / Opt A / Opt B / Opt C)
-  const bgDemoBtns = Array.from(document.querySelectorAll('.bg-demo-btn'));
-  function setBgMode(mode) {
-    document.body.setAttribute('data-bg', mode);
-    bgDemoBtns.forEach((b) => b.classList.toggle('active', b.dataset.bg === mode));
-    try { localStorage.setItem('polam_bg_demo', mode); } catch {}
-  }
-  bgDemoBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setBgMode(btn.dataset.bg));
-  });
-  try {
-    const savedBg = localStorage.getItem('polam_bg_demo');
-    if (savedBg && ['clean', 'opt-a', 'opt-b', 'opt-c'].includes(savedBg)) {
-      setBgMode(savedBg);
-    }
-  } catch {}
-
   // Initial slide from URL hash
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   const initialIndex = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
