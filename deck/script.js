@@ -12,12 +12,13 @@
 
   let current = 0;
 
-  // Build dot navigation
-  const dots = slides.map((slide, idx) => {
+  // Build accessible slide indicator buttons
+  const dots = slides.map((_, idx) => {
     const btn = document.createElement('button');
     btn.className = 'dot-btn';
     btn.type = 'button';
-    btn.setAttribute('aria-label', `Go to slide ${idx + 1}`);
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-label', `Go to slide ${idx + 1} of ${slides.length}`);
     btn.addEventListener('click', () => goTo(idx));
     dotsWrap.appendChild(btn);
     return btn;
@@ -31,12 +32,18 @@
     current = clamped;
 
     slides.forEach((s, i) => {
-      s.classList.toggle('active', i === current);
-      s.setAttribute('aria-hidden', i === current ? 'false' : 'true');
-      if (i === current) s.scrollTop = 0;
+      const isCurrent = i === current;
+      s.classList.toggle('active', isCurrent);
+      s.setAttribute('aria-hidden', isCurrent ? 'false' : 'true');
+      if (isCurrent) s.scrollTop = 0;
     });
 
-    dots.forEach((d, i) => d.classList.toggle('active', i === current));
+    dots.forEach((d, i) => {
+      const isCurrent = i === current;
+      d.classList.toggle('active', isCurrent);
+      d.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+    });
+
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === slides.length - 1;
 
@@ -53,7 +60,7 @@
   prevBtn.addEventListener('click', () => goTo(current - 1));
   nextBtn.addEventListener('click', () => goTo(current + 1));
 
-  // Keyboard shortcuts
+  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
@@ -76,7 +83,7 @@
     }
   });
 
-  // Touch swipe for mobile/tablet
+  // Touch swipe support for phones and tablets
   let touchStartX = 0;
   let touchStartY = 0;
   document.addEventListener('touchstart', (e) => {
@@ -102,13 +109,13 @@
   }
   fullscreenBtn.addEventListener('click', toggleFullscreen);
 
-  // Built-in 5:00 Pitch Timer helper
+  // Built-in 5:00 pitch countdown timer (click start/pause, double-click reset)
   let timerId = null;
   let secondsLeft = 300;
   function renderTimer() {
     const m = Math.floor(secondsLeft / 60);
     const s = String(secondsLeft % 60).padStart(2, '0');
-    timerBtn.textContent = `⏱ ${m}:${s}`;
+    timerBtn.textContent = `Timer ${m}:${s}`;
   }
   timerBtn.addEventListener('click', () => {
     if (timerId) {
@@ -136,7 +143,7 @@
     renderTimer();
   });
 
-  // Slide 4 Video Play Overlay
+  // Slide 4 video play overlay
   if (demoVideo && playOverlay) {
     playOverlay.addEventListener('click', () => {
       demoVideo.play().catch(() => {});
@@ -150,7 +157,7 @@
     demoVideo.addEventListener('ended', () => playOverlay.classList.remove('hidden'));
   }
 
-  // Initial slide from hash if present
+  // Initial slide from URL hash
   const hashMatch = window.location.hash.match(/^#slide-(\d+)$/);
   const initialIndex = hashMatch ? parseInt(hashMatch[1], 10) - 1 : 0;
   goTo(initialIndex);
