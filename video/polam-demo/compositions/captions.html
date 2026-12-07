@@ -1,0 +1,109 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+      overflow: visible;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      bottom: 64px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .cap-pill {
+      position: absolute;
+      display: inline-block;
+      max-width: 1520px;
+      padding: 15px 34px;
+      border-radius: 16px;
+      background: rgba(8, 11, 18, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.72);
+      font-size: 30px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #f4f4f6;
+      opacity: 0;
+      visibility: hidden;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div class="cap-wrap" data-layout-allow-caption-zone>
+      <!-- Scene 1 (0.3 -> 6.06) -->
+      <div id="cap-01" class="cap-pill">Booking a movie seat shouldn't feel like gambling.</div>
+      <div id="cap-02" class="cap-pill">What if you could see everything before you pay?</div>
+
+      <!-- Scene 2 (6.9 -> 19.21) -->
+      <div id="cap-03" class="cap-pill">Meet Polam Cinema — a third-party booking platform built like Agoda for movie tickets.</div>
+      <div id="cap-04" class="cap-pill">First, see the exact ads and trailers duration,</div>
+      <div id="cap-05" class="cap-pill">so you know when the film really begins.</div>
+
+      <!-- Scene 3 (20.0 -> 29.82) -->
+      <div id="cap-06" class="cap-pill">Next, check the Live Crowd Meter.</div>
+      <div id="cap-07" class="cap-pill">Watch real-time hall occupancy update before you book,</div>
+      <div id="cap-08" class="cap-pill">helping your group avoid packed halls or pick a quieter session.</div>
+
+      <!-- Scene 4 (30.6 -> 41.90) -->
+      <div id="cap-09" class="cap-pill">On our smart seat map, compare standard rows and gold premium recliners at a glance.</div>
+      <div id="cap-10" class="cap-pill">Tap centre seat I11 to reveal your exact screen distance and viewing angle.</div>
+
+      <!-- Scene 5 (42.7 -> 61.44) -->
+      <div id="cap-11" class="cap-pill">And here is the game-changer: our interactive 3D Seat View.</div>
+      <div id="cap-12" class="cap-pill">Step inside IMAX Hall 1 from seat I11.</div>
+      <div id="cap-13" class="cap-pill">Check the 14.7 m screen distance, 73° wide view,</div>
+      <div id="cap-14" class="cap-pill">and comfortable 11° look-up angle before spending a single ringgit.</div>
+
+      <!-- Scene 6 (62.1 -> 70.74) -->
+      <div id="cap-15" class="cap-pill">One tap confirms your ticket with complete clarity.</div>
+      <div id="cap-16" class="cap-pill">See the crowd. See the view. Book with confidence.</div>
+      <div id="cap-17" class="cap-pill">Polam Cinema.</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const cues = [
+      ["#cap-01", 0.30, 3.05],
+      ["#cap-02", 3.15, 6.08],
+
+      ["#cap-03", 6.90, 12.60],
+      ["#cap-04", 12.70, 15.95],
+      ["#cap-05", 16.05, 19.22],
+
+      ["#cap-06", 20.00, 22.35],
+      ["#cap-07", 22.45, 25.90],
+      ["#cap-08", 26.00, 29.85],
+
+      ["#cap-09", 30.60, 36.15],
+      ["#cap-10", 36.25, 41.92],
+
+      ["#cap-11", 42.70, 46.80],
+      ["#cap-12", 46.90, 50.10],
+      ["#cap-13", 50.20, 55.40],
+      ["#cap-14", 55.50, 61.45],
+
+      ["#cap-15", 62.10, 65.30],
+      ["#cap-16", 65.40, 69.15],
+      ["#cap-17", 69.25, 70.95]
+    ];
+
+    for (const [sel, start, end] of cues) {
+      tl.set(sel, { visibility: "visible" }, start);
+      tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, start);
+      tl.to(sel, { opacity: 0, y: -6, duration: 0.14, ease: "power2.in" }, end - 0.14);
+      tl.set(sel, { opacity: 0, visibility: "hidden" }, end);
+    }
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

@@ -1,0 +1,205 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #05070b;
+      overflow: hidden;
+      font-family: Inter, sans-serif;
+      color: #f4f4f6;
+    }
+    .s1-bg-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 900px 520px at 50% 35%, rgba(26, 115, 255, 0.24), transparent 70%),
+        radial-gradient(ellipse 680px 380px at 50% 78%, rgba(201, 154, 74, 0.10), transparent 70%);
+    }
+    .s1-seat-grid {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      bottom: 120px;
+      height: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      justify-content: flex-end;
+      align-items: center;
+      opacity: 0;
+    }
+    .s1-seat-row {
+      display: flex;
+      gap: 14px;
+    }
+    .s1-seat {
+      width: 44px;
+      height: 34px;
+      border-radius: 10px 10px 6px 6px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .s1-seat.s1-lit {
+      background: rgba(26, 115, 255, 0.35);
+      border-color: #3fa9ff;
+      box-shadow: 0 0 28px rgba(26, 115, 255, 0.65);
+    }
+    .s1-screen-arc {
+      position: absolute;
+      top: 90px;
+      left: 340px;
+      right: 340px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, rgba(63, 169, 255, 0.85), #f4f4f6, rgba(63, 169, 255, 0.85), transparent);
+      box-shadow: 0 0 40px rgba(26, 115, 255, 0.7);
+      opacity: 0;
+    }
+    .s1-center {
+      position: absolute;
+      left: 140px;
+      right: 140px;
+      top: 0;
+      bottom: 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .s1-kicker {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #3fa9ff;
+      margin-bottom: 24px;
+      opacity: 1;
+    }
+    .s1-kinetic-wrap {
+      position: relative;
+      width: 100%;
+      height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .s1-line {
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      color: #f4f4f6;
+      opacity: 0;
+    }
+    .s1-accent {
+      color: #3fa9ff;
+    }
+    .s1-reveal-box {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 150px;
+      bottom: 160px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      opacity: 0;
+    }
+    .s1-reveal-title {
+      font-size: 76px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 1300px;
+      margin-bottom: 34px;
+    }
+    .s1-preview-frame {
+      width: 1040px;
+      height: 520px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.78), 0 0 60px rgba(26, 115, 255, 0.25);
+      background: #0a0e15;
+    }
+    .s1-preview-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-01-hook" data-width="1920" data-height="1080">
+    <div id="s1-bg-glow" class="s1-bg-glow" data-layout-ignore></div>
+    <div id="s1-screen-arc" class="s1-screen-arc" data-layout-ignore></div>
+
+    <div id="s1-seat-grid" class="s1-seat-grid" data-layout-ignore>
+      <div class="s1-seat-row">
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+      </div>
+      <div class="s1-seat-row">
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat s1-lit"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div>
+      </div>
+      <div class="s1-seat-row">
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+      </div>
+    </div>
+
+    <!-- Beat 1: Kinetic Hook (0.2s -> 3.0s) -->
+    <div id="s1-phase1" class="s1-center">
+      <div id="s1-kicker" class="s1-kicker">POLAM CINEMA · PRODUCT DEMO</div>
+      <div class="s1-kinetic-wrap">
+        <div id="s1-line1" class="s1-line">Booking a movie seat</div>
+        <div id="s1-line2" class="s1-line">shouldn't feel like <span class="s1-accent">gambling.</span></div>
+      </div>
+    </div>
+
+    <!-- Beat 2: Question + Real Prototype Peek (3.1s -> 6.4s) -->
+    <div id="s1-phase2" class="s1-reveal-box">
+      <div id="s1-q-title" class="s1-reveal-title">
+        See <span class="s1-accent">everything</span> before you pay.
+      </div>
+      <div id="s1-preview" class="s1-preview-frame" data-layout-allow-overflow>
+        <img src="assets/images/01-home.png" alt="Polam Cinema Home Interface" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s1-screen-arc", { opacity: 0.85, scaleX: 0.85 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-seat-grid", { opacity: 0.65, y: 16 }, { opacity: 0.88, y: 0, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo("#s1-kicker", { opacity: 1, y: 0 }, { opacity: 1, y: -4, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-line1", { opacity: 1, y: 0 }, { opacity: 1, y: -4, duration: 0.45, ease: "power2.out" }, 0);
+    tl.fromTo("#s1-line2", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.65);
+
+    // Transition from Beat 1 to Beat 2
+    tl.to("#s1-phase1", { opacity: 0, y: -36, scale: 0.96, duration: 0.4, ease: "power3.in" }, 2.85);
+    tl.to("#s1-seat-grid", { opacity: 0.18, y: 30, duration: 0.5, ease: "power2.out" }, 2.9);
+
+    tl.fromTo("#s1-phase2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 3.15);
+    tl.fromTo("#s1-preview", { scale: 0.92, y: 44 }, { scale: 1.0, y: 0, duration: 0.85, ease: "power3.out" }, 3.25);
+    tl.to("#s1-preview", { scale: 1.04, y: -8, duration: 2.6, ease: "none" }, 4.1);
+
+    // Smooth exit right before scene end
+    tl.to("#s1-phase2", { opacity: 0, scale: 1.04, duration: 0.35, ease: "power2.in" }, 6.1);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-01-hook"] = tl;
+  </script>
+</template>

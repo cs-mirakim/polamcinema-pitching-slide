@@ -1,0 +1,22 @@
+# Local agent skills & cache
+.agents/
+skills-lock.json
+
+# HyperFrames build cache & snapshots
+.hyperframes/
+**/.hyperframes/
+
+# Local third-party reference videos (not part of published deck)
+assets/references/*.mp4
+
+# Uncropped original photo backup
+docs/afif-akmal-original.jpeg
+
+# Heavy uncompressed audio intermediates (MP4 is published in deck/assets/video/)
+video/polam-demo/assets/audio/*.wav
+video/output/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+node_modules/

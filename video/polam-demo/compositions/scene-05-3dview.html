@@ -1,0 +1,325 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #05070b;
+      overflow: hidden;
+      font-family: Inter, sans-serif;
+      color: #f4f4f6;
+    }
+    .s5-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 900px 560px at 38% 46%, rgba(26, 115, 255, 0.22), transparent 70%),
+        radial-gradient(ellipse 680px 420px at 78% 58%, rgba(201, 154, 74, 0.10), transparent 72%);
+    }
+    .s5-top-bar {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .s5-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(26, 115, 255, 0.18);
+      border: 1px solid rgba(63, 169, 255, 0.45);
+      color: #3fa9ff;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0;
+    }
+    .s5-headline {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      opacity: 0;
+    }
+    .s5-main {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 136px;
+      bottom: 162px;
+      display: flex;
+      gap: 36px;
+      align-items: stretch;
+    }
+    /* Widescreen Three.js 3D Auditorium Showcase */
+    .s5-viewport {
+      position: relative;
+      flex: 1.58;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(63, 169, 255, 0.35);
+      background: #080b12;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.82), 0 0 70px rgba(26, 115, 255, 0.24);
+      opacity: 0;
+    }
+    .s5-canvas-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* Subtle cinematic vignette inside the 3D frame */
+    .s5-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, transparent 58%, rgba(5, 7, 11, 0.55) 100%);
+      pointer-events: none;
+    }
+    .s5-hud-tl {
+      position: absolute;
+      left: 28px;
+      top: 26px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.82);
+      border: 1px solid rgba(63, 169, 255, 0.5);
+      font-size: 24px;
+      font-weight: 800;
+      color: #f4f4f6;
+      opacity: 0;
+    }
+    .s5-hud-tl span { color: #3fa9ff; }
+    .s5-hud-tr {
+      position: absolute;
+      right: 28px;
+      top: 26px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(5, 7, 11, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 20px;
+      font-weight: 700;
+      color: #d6dbe6;
+      opacity: 0;
+    }
+    /* Right Telemetry Panel (Simple-style floating KPI cards + 2D Minimap Cone) */
+    .s5-sidebar {
+      width: 560px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s5-kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .s5-kpi {
+      padding: 24px 26px;
+      border-radius: 20px;
+      background: rgba(15, 20, 29, 0.94);
+      border: 1px solid #222b3b;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+    }
+    .s5-kpi-label {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9a9aa6;
+      margin-bottom: 10px;
+    }
+    .s5-kpi-val {
+      font-size: 54px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.02;
+      color: #f4f4f6;
+      margin-bottom: 6px;
+    }
+    .s5-kpi-val.blue { color: #3fa9ff; }
+    .s5-kpi-val.green { color: #2fc46b; }
+    .s5-kpi-sub {
+      font-size: 19px;
+      color: #9a9aa6;
+      font-weight: 600;
+    }
+    .s5-verdict {
+      padding: 20px 24px;
+      border-radius: 18px;
+      background: rgba(26, 115, 255, 0.16);
+      border: 2px solid #1a73ff;
+      font-size: 25px;
+      font-weight: 800;
+      color: #f4f4f6;
+      box-shadow: 0 0 36px rgba(26, 115, 255, 0.25);
+      opacity: 0;
+    }
+    .s5-verdict span { color: #3fa9ff; }
+    /* 2D Hall Minimap with animated viewing cone */
+    .s5-minimap {
+      flex: 1;
+      border-radius: 20px;
+      background: rgba(15, 20, 29, 0.94);
+      border: 1px solid #222b3b;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      opacity: 0;
+    }
+    .s5-minimap-title {
+      position: absolute;
+      left: 22px;
+      top: 16px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #9a9aa6;
+    }
+    .s5-minimap svg {
+      width: 360px;
+      height: 200px;
+      margin-top: 14px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-05-3dview" data-width="1920" data-height="1080">
+    <div class="s5-glow" data-layout-ignore></div>
+
+    <div class="s5-top-bar">
+      <div id="s5-step" class="s5-step">STEP 4 OF 4 · INTERACTIVE 3D SEAT VIEW</div>
+      <div id="s5-headline" class="s5-headline">IMAX Hall 1 · Seat <span style="color:#3fa9ff;">I11</span></div>
+    </div>
+
+    <div class="s5-main">
+      <!-- Real Three.js 3D Auditorium View -->
+      <div id="s5-viewport" class="s5-viewport" data-layout-allow-overflow>
+        <img id="s5-canvas" class="s5-canvas-img" src="assets/images/05-3d-canvas.png" alt="Real 3D Seat View from I11" />
+        <div class="s5-vignette" data-layout-ignore></div>
+        <div id="s5-hud-tl" class="s5-hud-tl">● Live 3D View · <span>Seat I11</span></div>
+        <div id="s5-hud-tr" class="s5-hud-tr">✓ Show audience ON · 21.5 m IMAX</div>
+      </div>
+
+      <!-- Telemetry Cards + 2D Minimap Cone -->
+      <div class="s5-sidebar">
+        <div class="s5-kpi-grid">
+          <div id="s5-k1" class="s5-kpi">
+            <div class="s5-kpi-label">Distance to Screen</div>
+            <div class="s5-kpi-val blue">14.7 m</div>
+            <div class="s5-kpi-sub">Row I · 14.4 m back</div>
+          </div>
+
+          <div id="s5-k2" class="s5-kpi">
+            <div class="s5-kpi-label">Screen Width</div>
+            <div class="s5-kpi-val blue">73°</div>
+            <div class="s5-kpi-sub">21.5 m IMAX screen</div>
+          </div>
+
+          <div id="s5-k3" class="s5-kpi">
+            <div class="s5-kpi-label">Offset from Centre</div>
+            <div class="s5-kpi-val">0.3 m</div>
+            <div class="s5-kpi-sub">1° off-axis · Centre</div>
+          </div>
+
+          <div id="s5-k4" class="s5-kpi">
+            <div class="s5-kpi-label">Look Up Angle</div>
+            <div class="s5-kpi-val green">11°</div>
+            <div class="s5-kpi-sub">Comfortable neck angle</div>
+          </div>
+        </div>
+
+        <div id="s5-verdict" class="s5-verdict">
+          <span>✦ Immersive</span> — screen fills your view
+        </div>
+
+        <div id="s5-minimap" class="s5-minimap">
+          <div class="s5-minimap-title">73° Viewing Cone · IMAX Hall 1</div>
+          <svg viewBox="0 0 360 200" fill="none">
+            <!-- Curved IMAX Screen -->
+            <path d="M 42 26 Q 180 12 318 26" stroke="#f4f4f6" stroke-width="6" stroke-linecap="round"/>
+            <!-- Viewing Angle Cone from Seat I11 -->
+            <polygon id="s5-cone" points="184,154 44,28 316,28" fill="rgba(26, 115, 255, 0.22)" stroke="#3fa9ff" stroke-width="2" stroke-dasharray="6 5"/>
+            <!-- Stylized Seat Rows -->
+            <g fill="#2e3748">
+              <rect x="76" y="48" width="208" height="7" rx="3"/>
+              <rect x="76" y="64" width="208" height="7" rx="3"/>
+              <rect x="76" y="80" width="208" height="7" rx="3"/>
+              <rect x="76" y="96" width="208" height="7" rx="3"/>
+              <rect x="76" y="112" width="208" height="7" rx="3"/>
+              <rect x="76" y="128" width="208" height="7" rx="3"/>
+              <rect x="76" y="148" width="208" height="9" rx="4"/>
+            </g>
+            <!-- Gold Recliner Rows -->
+            <g fill="#c99a4a" opacity="0.65">
+              <rect x="86" y="168" width="188" height="8" rx="4"/>
+              <rect x="86" y="182" width="188" height="8" rx="4"/>
+            </g>
+            <!-- Seat I11 Glowing Dot -->
+            <circle cx="184" cy="153" r="10" fill="#1a73ff" stroke="#ffffff" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Grand entrance into the 3D Seat View
+    tl.fromTo("#s5-step", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.15);
+    tl.fromTo("#s5-headline", { opacity: 0, y: -16 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s5-viewport", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.75, ease: "power4.out" }, 0.2);
+
+    tl.fromTo("#s5-hud-tl", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.9);
+    tl.fromTo("#s5-hud-tr", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.1);
+
+    // Smooth cinematic virtual camera look-around across the 3D IMAX screen (clean crop hides corner HUD pills)!
+    tl.fromTo("#s5-canvas", { scale: 1.18, x: 0, y: 10 }, { scale: 1.24, x: -32, y: 6, duration: 6.0, ease: "sine.inOut" }, 1.0);
+    tl.to("#s5-canvas", { scale: 1.26, x: 32, y: 12, duration: 6.5, ease: "sine.inOut" }, 7.0);
+    tl.to("#s5-canvas", { scale: 1.19, x: 0, y: 10, duration: 5.0, ease: "sine.inOut" }, 13.5);
+
+    // Pop in Minimap & KPI Cards in exact sync with the narrator!
+    // "Step inside IMAX Hall One from seat I 11." (~3.5s)
+    tl.fromTo("#s5-minimap", { opacity: 0, y: 30, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 3.8);
+    tl.fromTo("#s5-cone", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "power2.out" }, 4.2);
+
+    // "Check the 14.7 meter screen distance..." (~7.2s)
+    tl.fromTo("#s5-k1", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 7.0);
+    tl.to("#s5-k1", { borderColor: "#1a73ff", duration: 0.3 }, 7.2);
+
+    // "...73 degree wide view..." (~10.0s)
+    tl.to("#s5-k1", { borderColor: "#222b3b", duration: 0.3 }, 9.8);
+    tl.fromTo("#s5-k2", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 9.8);
+    tl.to("#s5-k2", { borderColor: "#1a73ff", duration: 0.3 }, 10.0);
+
+    // Offset card appears cleanly (~11.6s)
+    tl.fromTo("#s5-k3", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "power3.out" }, 11.4);
+
+    // "...and comfortable 11 degree look-up angle..." (~12.4s)
+    tl.to("#s5-k2", { borderColor: "#222b3b", duration: 0.3 }, 12.2);
+    tl.fromTo("#s5-k4", { opacity: 0, y: 28, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.4)" }, 12.3);
+    tl.to("#s5-k4", { borderColor: "#2fc46b", duration: 0.3 }, 12.5);
+
+    // Verdict badge (~14.6s)
+    tl.fromTo("#s5-verdict", { opacity: 0, y: 22, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.3)" }, 14.4);
+
+    // Smooth exit
+    tl.to("#s5-viewport", { opacity: 0, scale: 1.04, duration: 0.35, ease: "power2.in" }, 19.05);
+    tl.to("#s5-k1, #s5-k2, #s5-k3, #s5-k4, #s5-verdict, #s5-minimap", { opacity: 0, duration: 0.3, ease: "power2.in" }, 19.05);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["scene-05-3dview"] = tl;
+  </script>
+</template>

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "vo-01-hook",
+    "file": "assets/audio/vo-01-hook.mp3",
+    "text": "Booking a movie seat shouldn't feel like gambling. What if you could see everything before you pay?",
+    "captions": [
+      "Booking a movie seat shouldn't feel like gambling.",
+      "What if you could see everything before you pay?"
+    ],
+    "duration_s": 5.0,
+    "words": []
+  },
+  {
+    "id": "vo-02-ads-time",
+    "file": "assets/audio/vo-02-ads-time.mp3",
+    "text": "Meet Polam Cinema, a third-party booking platform built like Agoda for movie tickets. First, see the exact ads and trailers duration, so you know when the film really begins.",
+    "captions": [
+      "Meet Polam Cinema \u2014 the Agoda for movie tickets.",
+      "See the exact ads & trailers duration,",
+      "so you know when the film really begins."
+    ],
+    "duration_s": 5.0,
+    "words": []
+  },
+  {
+    "id": "vo-03-crowd",
+    "file": "assets/audio/vo-03-crowd.mp3",
+    "text": "Next, check the Live Crowd Meter. Watch real-time hall occupancy update before you book, helping your group avoid packed halls or pick a quieter session.",
+    "captions": [
+      "Next, check the Live Crowd Meter.",
+      "Watch real-time hall occupancy before you book,",
+      "and pick a quieter session for your group."
+    ],
+    "duration_s": 5.0,
+    "words": []
+  },
+  {
+    "id": "vo-04-seatmap",
+    "file": "assets/audio/vo-04-seatmap.mp3",
+    "text": "On our smart seat map, compare standard rows and gold premium recliners at a glance. Tap seat I 8 to reveal your exact distance to the screen and viewing angle.",
+    "captions": [
+      "Compare standard rows and gold premium recliners.",
+      "Tap seat I8 to reveal your exact distance",
+      "and viewing angle instantly."
+    ],
+    "duration_s": 5.0,
+    "words": []
+  },
+  {
+    "id": "vo-05-3dview",
+    "file": "assets/audio/vo-05-3dview.mp3",
+    "text": "And here is the game-changer: our interactive 3D Seat View. Step inside IMAX Hall One from seat I 8. Check the fourteen point seven meter screen distance, seventy-two degree wide view, and comfortable eleven degree look-up angle before spending a single ringgit.",
+    "captions": [
+      "Introducing our interactive 3D Seat View.",
+      "Step inside IMAX Hall 1 from seat I8.",
+      "14.7 m distance \u00b7 72\u00b0 wide view \u00b7 11\u00b0 look-up.",
+      "Preview your exact view before spending a ringgit."
+    ],
+    "duration_s": 5.0,
+    "words": []
+  },
+  {
+    "id": "vo-06-outro",
+    "file": "assets/audio/vo-06-outro.mp3",
+    "text": "One tap confirms your ticket with complete clarity. See the crowd. See the view. Book with confidence. Polam Cinema.",
+    "captions": [
+      "One tap confirms your ticket with complete clarity.",
+      "See the crowd. See the view. Book with confidence.",
+      "Polam Cinema."
+    ],
+    "duration_s": 5.0,
+    "words": []
+  }
+]
