@@ -731,6 +731,13 @@ button:disabled {
   background: var(--cinema-frame);
 }
 
+.print-video-poster {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .play-overlay {
   position: absolute;
   inset: 0;
@@ -1172,7 +1179,7 @@ button:disabled {
 }
 
 /* Tablet / Small Laptop State (R-03 Three-State Reflow) */
-@media (max-width: 1060px) {
+@media screen and (max-width: 1060px) {
   .course-meta {
     display: none;
   }
@@ -1201,7 +1208,7 @@ button:disabled {
 }
 
 /* Mobile Phone State (R-03 Designed Mobile Layout — Zero Desktop Impact) */
-@media (max-width: 680px) {
+@media screen and (max-width: 680px) {
   .topbar {
     height: 52px;
     padding: 0 14px;
@@ -1213,14 +1220,17 @@ button:disabled {
     font-size: 10px;
   }
   .topbar-controls {
-    gap: 8px;
+    gap: 6px;
   }
   .ctrl-btn {
-    min-height: 34px;
-    padding: 4px 10px;
-    font-size: 12px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 11px;
   }
   .ctrl-btn#fullscreenBtn {
+    display: none;
+  }
+  .ctrl-btn#exportPdfBtn {
     display: none;
   }
   .slide-counter {
@@ -1553,5 +1563,423 @@ button:disabled {
   }
   .dot-btn.active::after {
     width: 18px;
+  }
+
+  .script-drawer {
+    left: 10px;
+    right: 10px;
+    bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+    width: auto;
+    max-height: 58dvh;
+  }
+}
+
+/* =========================================================
+   SPEAKER SCRIPT DRAWER (TOGGLEABLE PRESENTER NOTES)
+   ========================================================= */
+.script-drawer {
+  position: fixed;
+  right: clamp(16px, 2.5vw, 32px);
+  bottom: 72px;
+  width: min(460px, calc(100vw - 32px));
+  max-height: min(64dvh, 540px);
+  z-index: 80;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-md);
+  box-shadow: 0 20px 52px rgba(17, 19, 24, 0.22);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.script-drawer[hidden] {
+  display: none;
+}
+
+.script-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule);
+}
+
+.script-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.script-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.script-heading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.script-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.script-mini-btn {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.script-mini-btn:hover {
+  border-color: var(--ink);
+  background: var(--tint-blue);
+}
+
+.script-close-btn {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+.script-close-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.script-body {
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.script-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.script-card:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.script-card.is-current {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--tint-blue);
+  border: 1px solid rgba(20, 87, 214, 0.25);
+}
+
+.script-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.script-slide-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.script-time-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 2px 7px;
+}
+
+.script-speech {
+  font-size: 14px;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.script-speech strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.script-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-top: 4px;
+}
+
+.script-points li {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  padding-left: 14px;
+  position: relative;
+}
+
+.script-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 5px;
+  height: 2px;
+  background: var(--accent);
+}
+
+/* =========================================================
+   SEAMLESS 16:9 PRINT / EXPORT PDF (7 EXACT PAGES, ZERO BLANKS)
+   ========================================================= */
+@page {
+  size: 13.333in 7.5in;
+  margin: 0;
+}
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html,
+  body {
+    width: 13.333in !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .progress-bar,
+  .topbar,
+  .bottom-nav,
+  .lightbox,
+  .script-drawer,
+  .plate-zoom-hint {
+    display: none !important;
+  }
+
+  .deck {
+    position: static !important;
+    width: 13.333in !important;
+    height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+  }
+
+  .slide {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transition: none !important;
+    width: 13.333in !important;
+    height: 7.5in !important;
+    min-height: 7.5in !important;
+    max-height: 7.5in !important;
+    padding: 40px 56px 34px !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    background-color: #ffffff !important;
+    background-image:
+      radial-gradient(62% 58% at 94% 6%, rgba(20, 87, 214, 0.12) 0%, rgba(20, 87, 214, 0.04) 42%, transparent 74%),
+      radial-gradient(54% 52% at 6% 94%, rgba(20, 87, 214, 0.085) 0%, rgba(20, 87, 214, 0.025) 45%, transparent 74%),
+      radial-gradient(ellipse 62% 56% at 50% 50%, rgba(255, 255, 255, 0.74) 0%, rgba(255, 255, 255, 0.20) 70%, transparent 100%),
+      radial-gradient(circle, rgba(17, 19, 24, 0.14) 1.3px, transparent 1.3px) !important;
+    background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px !important;
+  }
+
+  .slide:last-of-type {
+    break-after: auto !important;
+    page-break-after: auto !important;
+  }
+
+  .slide::after {
+    content: "Polam CINEMA  ·  0" attr(data-slide) " / 07";
+    position: absolute;
+    top: 18px;
+    right: 56px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    letter-spacing: 0.04em;
+  }
+
+  .slide-inner {
+    width: 100% !important;
+    max-width: 1168px !important;
+    margin: 0 auto !important;
+    gap: 16px !important;
+  }
+
+  .headline {
+    font-size: 42px !important;
+    line-height: 1.08 !important;
+  }
+
+  .lead {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Slide 1 print proportion */
+  .cover-header {
+    grid-template-columns: 1.45fr 1fr !important;
+    padding-bottom: 22px !important;
+    gap: 36px !important;
+  }
+  .team-directory {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  }
+  .team-member {
+    border-bottom: none !important;
+  }
+  .cover-polam {
+    font-size: 66px !important;
+  }
+  .cover-tagline {
+    font-size: 24px !important;
+  }
+  .team-member {
+    padding: 16px 12px !important;
+  }
+  .member-photo {
+    width: 74px !important;
+    height: 74px !important;
+  }
+
+  /* Slide 2 print proportion */
+  .problem-split {
+    grid-template-columns: 0.92fr 1.25fr !important;
+    gap: 44px !important;
+  }
+  .problem-item {
+    padding: 18px 0 !important;
+  }
+  .problem-title {
+    font-size: 20px !important;
+  }
+  .problem-desc {
+    font-size: 15px !important;
+  }
+
+  /* Slide 3 print proportion */
+  .solution-top {
+    grid-template-columns: 1.3fr 1fr !important;
+    padding-bottom: 14px !important;
+    gap: 32px !important;
+  }
+  .plates-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+  .plate-title {
+    font-size: 17px !important;
+  }
+  .plate-desc {
+    font-size: 13.5px !important;
+  }
+
+  /* Slide 4 print proportion: swap <video> for crisp 3D poster image */
+  .video-stage {
+    max-width: 760px !important;
+    box-shadow: 0 10px 28px rgba(17, 19, 24, 0.14) !important;
+  }
+  .video-stage video {
+    display: none !important;
+  }
+  .print-video-poster {
+    display: block !important;
+  }
+  .play-overlay {
+    opacity: 1 !important;
+    background: rgba(5, 7, 11, 0.34) !important;
+  }
+
+  /* Slide 5 print proportion */
+  .compare-table th {
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+  }
+  .compare-table td {
+    padding: 10px 16px !important;
+    font-size: 14px !important;
+    line-height: 1.38 !important;
+  }
+  .val-cell {
+    padding: 10px 14px !important;
+  }
+  .val-num {
+    font-size: 21px !important;
+  }
+
+  /* Slide 6 print proportion */
+  .market-col {
+    padding: 20px 24px !important;
+  }
+  .market-col:first-child {
+    padding-left: 0 !important;
+  }
+  .market-col:last-child {
+    padding-right: 0 !important;
+  }
+  .brief-list {
+    gap: 11px !important;
+  }
+  .brief-list li {
+    font-size: 14.5px !important;
+  }
+  .revenue-strip {
+    padding: 16px 24px !important;
+    font-size: 15px !important;
+  }
+
+  /* Slide 7 print proportion */
+  .closing-grid {
+    grid-template-columns: 1.25fr 1fr !important;
+    padding-bottom: 24px !important;
+    gap: 44px !important;
+  }
+  .closing-roster {
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   }
 }

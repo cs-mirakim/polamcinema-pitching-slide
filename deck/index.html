@@ -25,6 +25,8 @@
     </div>
 
     <div class="topbar-controls">
+      <button id="scriptBtn" class="ctrl-btn" type="button" aria-expanded="false" aria-controls="scriptDrawer" title="Toggle speaker script notes (S)">Script</button>
+      <button id="exportPdfBtn" class="ctrl-btn" type="button" title="Export all 7 slides as a clean 16:9 PDF">Export PDF</button>
       <button id="timerBtn" class="ctrl-btn" type="button" title="Click to start or pause 5-minute pitch timer; double-click to reset">Timer 5:00</button>
       <button id="fullscreenBtn" class="ctrl-btn" type="button" title="Toggle fullscreen (F)">Fullscreen</button>
       <div id="slideCounter" class="slide-counter" aria-live="polite">01 <span>/ 07</span></div>
@@ -291,6 +293,7 @@
         </div>
 
         <div class="video-stage">
+          <img class="print-video-poster" src="assets/prototype/04-3d-view.png" alt="Polam Cinema 3D Seat View Demo" aria-hidden="true" />
           <video id="demoVideo" controls playsinline preload="metadata" poster="assets/prototype/04-3d-view.png">
             <source src="assets/video/polam-slide4-demo.mp4" type="video/mp4" />
             Your browser does not support HTML5 video playback.
@@ -518,6 +521,21 @@
       <p id="lightboxDesc" class="lightbox-desc"></p>
     </div>
   </div>
+
+  <!-- Toggleable Speaker Script Drawer -->
+  <aside id="scriptDrawer" class="script-drawer" role="region" aria-label="Speaker Script Notes" hidden>
+    <div class="script-header">
+      <div class="script-title-wrap">
+        <span id="scriptMeta" class="script-meta">SPEAKER SCRIPT · SLIDE 01 / 07</span>
+        <h3 id="scriptHeading" class="script-heading">Introduction</h3>
+      </div>
+      <div class="script-header-actions">
+        <button id="scriptModeBtn" class="script-mini-btn" type="button">All Slides</button>
+        <button id="scriptCloseBtn" class="script-mini-btn script-close-btn" type="button" aria-label="Close speaker script">Close</button>
+      </div>
+    </div>
+    <div id="scriptBody" class="script-body"></div>
+  </aside>
 
   <script src="script.js" defer></script>
 </body>
