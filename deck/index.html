@@ -209,9 +209,18 @@
 
         <div class="plates-grid">
           <figure class="plate">
-            <div class="plate-frame">
+            <button
+              class="plate-frame plate-trigger"
+              type="button"
+              data-fig="FIG. 01 · START TIME &amp; CROWD"
+              data-title="Know when the film really starts"
+              data-desc="Displays exact ads and trailers minutes alongside Live Crowd Meter status (Quiet session or Filling up)."
+              data-src="assets/prototype/02-showtime.png"
+              aria-label="Enlarge Figure 1: Polam Cinema showtimes with live occupancy and ads duration"
+            >
               <img src="assets/prototype/02-showtime.png" width="1440" height="900" loading="lazy" alt="Polam Cinema showtimes with live occupancy and ads duration" />
-            </div>
+              <span class="plate-zoom-hint" aria-hidden="true">Enlarge</span>
+            </button>
             <figcaption>
               <div class="plate-fig">FIG. 01 · START TIME &amp; CROWD</div>
               <div class="plate-title">Know when the film really starts</div>
@@ -222,9 +231,18 @@
           </figure>
 
           <figure class="plate">
-            <div class="plate-frame">
+            <button
+              class="plate-frame plate-trigger"
+              type="button"
+              data-fig="FIG. 02 · SMART SEAT MAP"
+              data-title="Compare categories and angles"
+              data-desc="Distinguishes standard rows from gold premium recliners and shows live screen distance and viewing width on tap."
+              data-src="assets/prototype/03-seat-map.png"
+              aria-label="Enlarge Figure 2: Polam Cinema smart seat map showing seat I11 metrics"
+            >
               <img src="assets/prototype/03-seat-map.png" width="1440" height="900" loading="lazy" alt="Polam Cinema smart seat map showing seat I11 metrics" />
-            </div>
+              <span class="plate-zoom-hint" aria-hidden="true">Enlarge</span>
+            </button>
             <figcaption>
               <div class="plate-fig">FIG. 02 · SMART SEAT MAP</div>
               <div class="plate-title">Compare categories and angles</div>
@@ -235,9 +253,18 @@
           </figure>
 
           <figure class="plate">
-            <div class="plate-frame">
+            <button
+              class="plate-frame plate-trigger"
+              type="button"
+              data-fig="FIG. 03 · 3D SEAT VIEW"
+              data-title="Preview your seat in 3D"
+              data-desc="Renders the real screen perspective from your chosen seat with distance, look-up angle, viewing cone, and audience toggle."
+              data-src="assets/prototype/04-3d-view.png"
+              aria-label="Enlarge Figure 3: Polam Cinema interactive 3D auditorium seat view"
+            >
               <img src="assets/prototype/04-3d-view.png" width="1440" height="900" loading="lazy" alt="Polam Cinema interactive 3D auditorium seat view" />
-            </div>
+              <span class="plate-zoom-hint" aria-hidden="true">Enlarge</span>
+            </button>
             <figcaption>
               <div class="plate-fig">FIG. 03 · 3D SEAT VIEW</div>
               <div class="plate-title">Preview your seat in 3D</div>
@@ -274,7 +301,7 @@
                 <polygon points="5,3 19,12 5,21" />
               </svg>
             </span>
-            <span class="play-caption">Play Product Demo (1m 11s · Voiceover &amp; Subtitles)</span>
+            <span class="play-caption">Play Product Demo (0m 50s · Voiceover &amp; Subtitles)</span>
           </button>
         </div>
 
@@ -469,6 +496,28 @@
     <div id="dots" class="dots" role="tablist" aria-label="Slide navigation"></div>
     <button id="nextBtn" class="nav-btn" type="button" aria-label="Next slide">Next</button>
   </footer>
+
+  <!-- Accessible Lightbox Modal for Slide 3 Interface Plates -->
+  <div id="plateLightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-bar">
+        <div class="lightbox-heading">
+          <span id="lightboxFig" class="plate-fig"></span>
+          <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        </div>
+        <div class="lightbox-actions">
+          <button id="lbPrev" class="ctrl-btn" type="button" aria-label="Previous figure">Prev</button>
+          <button id="lbNext" class="ctrl-btn" type="button" aria-label="Next figure">Next</button>
+          <button id="lbClose" class="ctrl-btn lb-close-btn" type="button" aria-label="Close enlarged image">Close</button>
+        </div>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <p id="lightboxDesc" class="lightbox-desc"></p>
+    </div>
+  </div>
 
   <script src="script.js" defer></script>
 </body>

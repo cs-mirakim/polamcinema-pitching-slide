@@ -7,48 +7,48 @@
       overflow: hidden;
       font-family: Inter, sans-serif;
       color: #f4f4f6;
+      perspective: 1400px;
     }
     .s6-glow {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 880px 520px at 50% 45%, rgba(26, 115, 255, 0.28), transparent 70%),
-        radial-gradient(ellipse 520px 340px at 50% 50%, rgba(47, 196, 107, 0.12), transparent 68%);
+        radial-gradient(ellipse 920px 560px at 50% 45%, rgba(26, 115, 255, 0.32), transparent 68%),
+        radial-gradient(ellipse 560px 360px at 50% 50%, rgba(47, 196, 107, 0.14), transparent 68%);
     }
     .s6-stage {
       position: absolute;
-      left: 140px;
-      right: 140px;
-      top: 90px;
-      bottom: 165px;
+      left: 120px;
+      right: 120px;
+      top: 80px;
+      bottom: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    /* Phase 1: Simple-style Confirm Gesture Pill */
+    /* Phase 1: Simple-style Slide-to-Confirm Gesture Pill */
     .s6-confirm-wrap {
       position: absolute;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       opacity: 0;
     }
     .s6-ticket-summary {
       font-size: 32px;
       font-weight: 700;
       color: #9a9aa6;
-      letter-spacing: 0.02em;
     }
     .s6-ticket-summary strong { color: #f4f4f6; }
     .s6-pay-pill {
       position: relative;
-      width: 620px;
-      height: 118px;
+      width: 660px;
+      height: 122px;
       border-radius: 999px;
       background: #0f141d;
-      border: 2px solid rgba(63, 169, 255, 0.45);
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.75);
+      border: 2px solid rgba(63, 169, 255, 0.55);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.8), 0 0 50px rgba(26, 115, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -57,55 +57,64 @@
     .s6-pay-fill {
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, #1a73ff, #2fc46b);
+      background: linear-gradient(90deg, #1457d6, #179b55);
       transform-origin: left center;
       opacity: 0;
+    }
+    .s6-thumb {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #1a73ff;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      font-weight: 900;
+      z-index: 4;
+      box-shadow: 0 0 30px rgba(26, 115, 255, 0.8);
     }
     .s6-pay-label {
       position: relative;
       z-index: 2;
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 900;
-      letter-spacing: -0.01em;
+      padding-left: 60px;
       color: #f4f4f6;
     }
     .s6-paid-label {
       position: absolute;
-      z-index: 3;
-      font-size: 42px;
+      z-index: 5;
+      font-size: 44px;
       font-weight: 900;
       color: #ffffff;
       opacity: 0;
     }
-    /* Phase 2: Belanje-style 3-Check Summary */
+    /* Phase 2: Fast 3-Check Commercial Flash */
     .s6-recap-wrap {
       position: absolute;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
-      width: 960px;
+      gap: 18px;
+      width: 940px;
       opacity: 0;
-    }
-    .s6-recap-kicker {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #3fa9ff;
-      margin-bottom: 6px;
     }
     .s6-check-row {
       width: 100%;
-      padding: 26px 36px;
+      padding: 24px 36px;
       border-radius: 20px;
-      background: rgba(15, 20, 29, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 20, 29, 0.96);
+      border: 1.5px solid rgba(63, 169, 255, 0.35);
       display: flex;
       align-items: center;
       gap: 24px;
-      font-size: 36px;
-      font-weight: 800;
+      font-size: 38px;
+      font-weight: 900;
       opacity: 0;
     }
     .s6-check-icon {
@@ -120,9 +129,9 @@
       font-size: 26px;
       font-weight: 900;
       flex-shrink: 0;
-      box-shadow: 0 0 24px rgba(26, 115, 255, 0.6);
+      box-shadow: 0 0 24px rgba(26, 115, 255, 0.7);
     }
-    /* Phase 3: LangEase-style Brand Lockup Outro */
+    /* Phase 3: Impact Brand Sting */
     .s6-brand-wrap {
       position: absolute;
       display: flex;
@@ -132,11 +141,11 @@
       opacity: 0;
     }
     .s6-tagline {
-      font-size: 46px;
+      font-size: 48px;
       font-weight: 800;
       letter-spacing: -0.02em;
-      color: #d6dbe6;
-      margin-bottom: 34px;
+      color: #e2e8f4;
+      margin-bottom: 28px;
       opacity: 0;
     }
     .s6-tagline span { color: #3fa9ff; }
@@ -144,41 +153,31 @@
       display: flex;
       align-items: baseline;
       gap: 18px;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
       opacity: 0;
     }
     .s6-logo-polam {
-      font-size: 122px;
+      font-size: 132px;
       font-weight: 900;
       letter-spacing: -0.04em;
       color: #1a73ff;
-      text-shadow: 0 0 60px rgba(26, 115, 255, 0.65);
+      text-shadow: 0 0 70px rgba(26, 115, 255, 0.75);
     }
     .s6-logo-cinema {
-      font-size: 52px;
+      font-size: 56px;
       font-weight: 800;
       letter-spacing: 0.28em;
       color: #f4f4f6;
     }
     .s6-disclaimer {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 600;
       color: #9a9aa6;
-      padding: 12px 26px;
+      padding: 12px 28px;
       border-radius: 999px;
-      background: rgba(15, 20, 29, 0.85);
+      background: rgba(15, 20, 29, 0.88);
       border: 1px solid #222b3b;
       opacity: 0;
-    }
-    .s6-cursor {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 64px;
-      height: 64px;
-      z-index: 25;
-      opacity: 0;
-      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.7));
     }
   </style>
 
@@ -186,25 +185,25 @@
     <div class="s6-glow" data-layout-ignore></div>
 
     <div class="s6-stage">
-      <!-- Phase 1: Confirm Booking -->
+      <!-- Phase 1: Simple-style Slide to Confirm -->
       <div id="s6-phase1" class="s6-confirm-wrap">
         <div class="s6-ticket-summary"><strong>Takluk 2: OP Daulat</strong> · IMAX Hall 1 · Seat <strong>I11</strong> · RM 29.00</div>
         <div id="s6-pay-pill" class="s6-pay-pill">
           <div id="s6-pay-fill" class="s6-pay-fill"></div>
-          <div id="s6-pay-label" class="s6-pay-label">Confirm Seat I11 · RM 29.00</div>
-          <div id="s6-paid-label" class="s6-paid-label">✓ Ticket Confirmed</div>
+          <div id="s6-thumb" class="s6-thumb">›</div>
+          <div id="s6-pay-label" class="s6-pay-label">Slide to Confirm · RM 29</div>
+          <div id="s6-paid-label" class="s6-paid-label">✓ Confirmed</div>
         </div>
       </div>
 
-      <!-- Phase 2: 3-Point Belanje Recap -->
+      <!-- Phase 2: Fast 3-Check Summary -->
       <div id="s6-phase2" class="s6-recap-wrap">
-        <div class="s6-recap-kicker">BEFORE YOU PAY</div>
         <div id="s6-c1" class="s6-check-row"><span class="s6-check-icon">✓</span><span>Exact Ads &amp; Trailers Start Time</span></div>
         <div id="s6-c2" class="s6-check-row"><span class="s6-check-icon">✓</span><span>Live Crowd Meter &amp; Quiet Sessions</span></div>
         <div id="s6-c3" class="s6-check-row"><span class="s6-check-icon">✓</span><span>Interactive 3D Seat View</span></div>
       </div>
 
-      <!-- Phase 3: Final Brand Lockup -->
+      <!-- Phase 3: Final Brand Slam -->
       <div id="s6-phase3" class="s6-brand-wrap">
         <div id="s6-tagline" class="s6-tagline">See the crowd. <span>See the view.</span> Book with confidence.</div>
         <div id="s6-logo" class="s6-logo">
@@ -214,40 +213,32 @@
         <div id="s6-disclaimer" class="s6-disclaimer">Data shown is simulated for demo · Third-party partner cinema API ready</div>
       </div>
     </div>
-
-    <svg id="s6-cursor" class="s6-cursor" viewBox="0 0 64 64" fill="none" data-layout-ignore>
-      <path d="M12 8L50 31L31 36L22 54L12 8Z" fill="#ffffff" stroke="#05070b" stroke-width="4" stroke-linejoin="round"/>
-    </svg>
   </div>
 
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    // Phase 1: Confirm Booking (0.15s -> 3.0s)
-    tl.fromTo("#s6-phase1", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.15);
-    tl.fromTo("#s6-cursor", { opacity: 0, x: 1240, y: 740 }, { opacity: 1, x: 980, y: 525, duration: 0.75, ease: "power3.inOut" }, 0.45);
-    tl.to("#s6-cursor", { scale: 0.8, duration: 0.12 }, 1.25);
-    tl.to("#s6-cursor", { scale: 1.0, duration: 0.15 }, 1.37);
+    // Phase 1: Slide-to-Confirm (0.0s -> 2.45s, swipe at 0.85s, chime at 1.45s = 44.45s global!)
+    tl.fromTo("#s6-phase1", { opacity: 0, scale: 0.86, filter: "blur(8px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.38, ease: "expo.out" }, 0.02);
+    tl.fromTo("#s6-thumb", { x: 0 }, { x: 540, duration: 0.60, ease: "power3.inOut" }, 0.85);
+    tl.fromTo("#s6-pay-fill", { opacity: 1, scaleX: 0.14 }, { opacity: 1, scaleX: 1, duration: 0.60, ease: "power3.inOut" }, 0.85);
+    tl.to("#s6-pay-label", { opacity: 0, duration: 0.14 }, 0.94);
+    tl.to("#s6-thumb", { opacity: 0, scale: 0.5, duration: 0.15 }, 1.40);
+    tl.fromTo("#s6-paid-label", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.8)" }, 1.42);
+    tl.to("#s6-phase1", { opacity: 0, scale: 1.15, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 2.20);
 
-    // Fill morphs into Confirmed ✓
-    tl.fromTo("#s6-pay-fill", { opacity: 1, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.48, ease: "power3.out" }, 1.32);
-    tl.to("#s6-pay-label", { opacity: 0, duration: 0.18 }, 1.35);
-    tl.fromTo("#s6-paid-label", { opacity: 0, scale: 0.82 }, { opacity: 1, scale: 1, duration: 0.38, ease: "back.out(1.6)" }, 1.55);
-    tl.to("#s6-cursor", { opacity: 0, duration: 0.25 }, 1.9);
-    tl.to("#s6-phase1", { opacity: 0, y: -30, scale: 0.95, duration: 0.35, ease: "power2.in" }, 2.75);
+    // Phase 2: Fast 3-Check Commercial Flash (2.42s -> 4.65s)
+    tl.fromTo("#s6-phase2", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 2.42);
+    tl.fromTo("#s6-c1", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: 0.28, ease: "expo.out" }, 2.48);
+    tl.fromTo("#s6-c2", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: 0.28, ease: "expo.out" }, 2.86);
+    tl.fromTo("#s6-c3", { opacity: 0, x: -45 }, { opacity: 1, x: 0, duration: 0.28, ease: "expo.out" }, 3.24);
+    tl.to("#s6-phase2", { opacity: 0, scale: 0.9, filter: "blur(10px)", duration: 0.24, ease: "power3.in" }, 4.45);
 
-    // Phase 2: 3-Check Summary (3.0s -> 5.75s)
-    tl.fromTo("#s6-phase2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.0);
-    tl.fromTo("#s6-c1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.1);
-    tl.fromTo("#s6-c2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 3.6);
-    tl.fromTo("#s6-c3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 4.1);
-    tl.to("#s6-phase2", { opacity: 0, y: -26, duration: 0.35, ease: "power2.in" }, 5.45);
-
-    // Phase 3: Final Brand Lockup (5.75s -> 9.7s, held crisp!)
-    tl.fromTo("#s6-phase3", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 5.75);
-    tl.fromTo("#s6-tagline", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 5.85);
-    tl.fromTo("#s6-logo", { opacity: 0, scale: 0.86, y: 28 }, { opacity: 1, scale: 1, y: 0, duration: 0.65, ease: "back.out(1.3)" }, 6.45);
-    tl.fromTo("#s6-disclaimer", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 7.05);
+    // Phase 3: Final Brand Slam (4.68s -> 7.5s, bass hit at 5.10s = 48.10s global!)
+    tl.fromTo("#s6-phase3", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.68);
+    tl.fromTo("#s6-tagline", { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out" }, 4.72);
+    tl.fromTo("#s6-logo", { opacity: 0, scale: 1.24, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, 5.06);
+    tl.fromTo("#s6-disclaimer", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" }, 5.45);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-06-outro"] = tl;

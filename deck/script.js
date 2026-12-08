@@ -60,9 +60,69 @@
   prevBtn.addEventListener('click', () => goTo(current - 1));
   nextBtn.addEventListener('click', () => goTo(current + 1));
 
+  // Accessible Lightbox for Slide 3 Interface Plates
+  const lightbox = document.getElementById('plateLightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbFig = document.getElementById('lightboxFig');
+  const lbTitle = document.getElementById('lightboxTitle');
+  const lbDesc = document.getElementById('lightboxDesc');
+  const lbClose = document.getElementById('lbClose');
+  const lbPrev = document.getElementById('lbPrev');
+  const lbNext = document.getElementById('lbNext');
+  const plateTriggers = Array.from(document.querySelectorAll('.plate-trigger'));
+  let activePlateIndex = -1;
+  let lastTrigger = null;
+
+  function renderLightbox(idx) {
+    const safeIdx = (idx + plateTriggers.length) % plateTriggers.length;
+    activePlateIndex = safeIdx;
+    const btn = plateTriggers[safeIdx];
+    lbImg.src = btn.dataset.src || '';
+    lbImg.alt = btn.dataset.title || '';
+    lbFig.textContent = btn.dataset.fig || '';
+    lbTitle.textContent = btn.dataset.title || '';
+    lbDesc.textContent = btn.dataset.desc || '';
+  }
+
+  function openLightbox(idx, triggerEl) {
+    if (!lightbox || !plateTriggers.length) return;
+    lastTrigger = triggerEl || plateTriggers[idx];
+    renderLightbox(idx);
+    lightbox.hidden = false;
+    lbClose?.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.hidden = true;
+    activePlateIndex = -1;
+    lastTrigger?.focus();
+  }
+
+  plateTriggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => openLightbox(idx, btn));
+  });
+  lbClose?.addEventListener('click', closeLightbox);
+  lbPrev?.addEventListener('click', () => renderLightbox(activePlateIndex - 1));
+  lbNext?.addEventListener('click', () => renderLightbox(activePlateIndex + 1));
+  lightbox?.querySelector('[data-lightbox-close]')?.addEventListener('click', closeLightbox);
+
   // Keyboard navigation
   document.addEventListener('keydown', (e) => {
     if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+    if (lightbox && !lightbox.hidden) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        renderLightbox(activePlateIndex + 1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        renderLightbox(activePlateIndex - 1);
+      }
+      return;
+    }
     if (e.key === 'ArrowRight' || e.key === 'PageDown') {
       e.preventDefault();
       goTo(current + 1);

@@ -14,6 +14,7 @@ docs/afif-akmal-original.jpeg
 
 # Heavy uncompressed audio intermediates (MP4 is published in deck/assets/video/)
 video/polam-demo/assets/audio/*.wav
+video/polam-demo/assets/audio/samples/
 video/output/
 
 # OS & Editor

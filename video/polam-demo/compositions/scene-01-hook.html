@@ -7,60 +7,29 @@
       overflow: hidden;
       font-family: Inter, sans-serif;
       color: #f4f4f6;
+      perspective: 1400px;
     }
-    .s1-bg-glow {
+    .s1-aura {
       position: absolute;
       inset: 0;
       background:
-        radial-gradient(ellipse 900px 520px at 50% 35%, rgba(26, 115, 255, 0.24), transparent 70%),
-        radial-gradient(ellipse 680px 380px at 50% 78%, rgba(201, 154, 74, 0.10), transparent 70%);
+        radial-gradient(ellipse 950px 580px at 50% 42%, rgba(26, 115, 255, 0.34), transparent 68%),
+        radial-gradient(ellipse 680px 420px at 78% 72%, rgba(63, 169, 255, 0.14), transparent 70%);
     }
-    .s1-seat-grid {
+    .s1-beam {
       position: absolute;
-      left: 160px;
-      right: 160px;
-      bottom: 120px;
-      height: 360px;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      justify-content: flex-end;
-      align-items: center;
-      opacity: 0;
-    }
-    .s1-seat-row {
-      display: flex;
-      gap: 14px;
-    }
-    .s1-seat {
-      width: 44px;
-      height: 34px;
-      border-radius: 10px 10px 6px 6px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-    }
-    .s1-seat.s1-lit {
-      background: rgba(26, 115, 255, 0.35);
-      border-color: #3fa9ff;
-      box-shadow: 0 0 28px rgba(26, 115, 255, 0.65);
-    }
-    .s1-screen-arc {
-      position: absolute;
-      top: 90px;
-      left: 340px;
-      right: 340px;
-      height: 8px;
+      top: 72px;
+      left: 240px;
+      right: 240px;
+      height: 6px;
       border-radius: 999px;
-      background: linear-gradient(90deg, transparent, rgba(63, 169, 255, 0.85), #f4f4f6, rgba(63, 169, 255, 0.85), transparent);
-      box-shadow: 0 0 40px rgba(26, 115, 255, 0.7);
-      opacity: 0;
+      background: linear-gradient(90deg, transparent, #3fa9ff, #ffffff, #3fa9ff, transparent);
+      box-shadow: 0 0 50px rgba(26, 115, 255, 0.9);
     }
-    .s1-center {
+    /* Fast Kinetic Slams (Simple / LangEase style) */
+    .s1-slam-stage {
       position: absolute;
-      left: 140px;
-      right: 140px;
-      top: 0;
-      bottom: 140px;
+      inset: 0 120px 130px 120px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -69,64 +38,73 @@
     }
     .s1-kicker {
       font-size: 28px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
+      font-weight: 800;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
       color: #3fa9ff;
       margin-bottom: 24px;
-      opacity: 1;
     }
-    .s1-kinetic-wrap {
-      position: relative;
-      width: 100%;
-      height: 240px;
+    .s1-word-row {
       display: flex;
       flex-direction: column;
+      gap: 12px;
       align-items: center;
       justify-content: center;
     }
-    .s1-line {
-      font-size: 92px;
+    .s1-hero-word {
+      font-size: 118px;
       font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.08;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
       color: #f4f4f6;
-      opacity: 0;
+      display: inline-block;
     }
-    .s1-accent {
+    .s1-hero-word.dim {
+      color: #9aa6bd;
+    }
+    .s1-hero-word.blue {
       color: #3fa9ff;
+      text-shadow: 0 0 60px rgba(26, 115, 255, 0.65);
     }
-    .s1-reveal-box {
+    .s1-not-anymore {
       position: absolute;
-      left: 160px;
-      right: 160px;
-      top: 150px;
-      bottom: 160px;
+      inset: 0 120px 130px 120px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       opacity: 0;
     }
-    .s1-reveal-title {
-      font-size: 76px;
+    .s1-not-text {
+      font-size: 146px;
       font-weight: 900;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-      max-width: 1300px;
-      margin-bottom: 34px;
+      letter-spacing: -0.045em;
+      color: #ffffff;
+      text-shadow: 0 0 70px rgba(26, 115, 255, 0.8);
     }
-    .s1-preview-frame {
-      width: 1040px;
-      height: 520px;
-      border-radius: 22px;
+    .s1-not-text span {
+      color: #3fa9ff;
+    }
+    /* 3D Perspective UI Sweep */
+    .s1-ui-stage {
+      position: absolute;
+      inset: 80px 160px 150px 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      opacity: 0;
+    }
+    .s1-ui-card {
+      width: 1220px;
+      height: 680px;
+      border-radius: 26px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.78), 0 0 60px rgba(26, 115, 255, 0.25);
+      border: 2px solid rgba(63, 169, 255, 0.45);
+      box-shadow: 0 40px 110px rgba(0, 0, 0, 0.85), 0 0 70px rgba(26, 115, 255, 0.35);
       background: #0a0e15;
     }
-    .s1-preview-frame img {
+    .s1-ui-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -136,45 +114,27 @@
   </style>
 
   <div id="root" data-composition-id="scene-01-hook" data-width="1920" data-height="1080">
-    <div id="s1-bg-glow" class="s1-bg-glow" data-layout-ignore></div>
-    <div id="s1-screen-arc" class="s1-screen-arc" data-layout-ignore></div>
+    <div id="s1-aura" class="s1-aura" data-layout-ignore></div>
+    <div id="s1-beam" class="s1-beam" data-layout-ignore></div>
 
-    <div id="s1-seat-grid" class="s1-seat-grid" data-layout-ignore>
-      <div class="s1-seat-row">
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-      </div>
-      <div class="s1-seat-row">
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat s1-lit"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div>
-      </div>
-      <div class="s1-seat-row">
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
-        <div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div><div class="s1-seat"></div>
+    <!-- Beat 1 (0.0 -> 1.85s): PAY FIRST. HOPE LATER? -->
+    <div id="s1-slam1" class="s1-slam-stage">
+      <div id="s1-kicker" class="s1-kicker">POLAM CINEMA</div>
+      <div class="s1-word-row">
+        <span id="s1-w1" class="s1-hero-word">Pay first.</span>
+        <span id="s1-w2" class="s1-hero-word dim">Hope later?</span>
       </div>
     </div>
 
-    <!-- Beat 1: Kinetic Hook (0.2s -> 3.0s) -->
-    <div id="s1-phase1" class="s1-center">
-      <div id="s1-kicker" class="s1-kicker">POLAM CINEMA · PRODUCT DEMO</div>
-      <div class="s1-kinetic-wrap">
-        <div id="s1-line1" class="s1-line">Booking a movie seat</div>
-        <div id="s1-line2" class="s1-line">shouldn't feel like <span class="s1-accent">gambling.</span></div>
-      </div>
+    <!-- Beat 2 (1.90 -> 2.95s): NOT ANYMORE. -->
+    <div id="s1-slam2" class="s1-not-anymore">
+      <div id="s1-not" class="s1-not-text">Not <span>anymore.</span></div>
     </div>
 
-    <!-- Beat 2: Question + Real Prototype Peek (3.1s -> 6.4s) -->
-    <div id="s1-phase2" class="s1-reveal-box">
-      <div id="s1-q-title" class="s1-reveal-title">
-        See <span class="s1-accent">everything</span> before you pay.
-      </div>
-      <div id="s1-preview" class="s1-preview-frame" data-layout-allow-overflow>
-        <img src="assets/images/01-home.png" alt="Polam Cinema Home Interface" />
+    <!-- Beat 3 (2.95 -> 4.60s): 3D Whip-In Hero UI -->
+    <div id="s1-ui-stage" class="s1-ui-stage">
+      <div id="s1-ui-card" class="s1-ui-card" data-layout-allow-overflow>
+        <img src="assets/images/01-home.png" alt="Polam Cinema Home Screen" />
       </div>
     </div>
   </div>
@@ -182,22 +142,26 @@
   <script>
     const tl = gsap.timeline({ paused: true });
 
-    tl.fromTo("#s1-screen-arc", { opacity: 0.85, scaleX: 0.85 }, { opacity: 1, scaleX: 1, duration: 0.7, ease: "power3.out" }, 0);
-    tl.fromTo("#s1-seat-grid", { opacity: 0.65, y: 16 }, { opacity: 0.88, y: 0, duration: 0.8, ease: "power3.out" }, 0);
-    tl.fromTo("#s1-kicker", { opacity: 1, y: 0 }, { opacity: 1, y: -4, duration: 0.45, ease: "power2.out" }, 0);
-    tl.fromTo("#s1-line1", { opacity: 1, y: 0 }, { opacity: 1, y: -4, duration: 0.45, ease: "power2.out" }, 0);
-    tl.fromTo("#s1-line2", { opacity: 0, y: 42 }, { opacity: 1, y: 0, duration: 0.55, ease: "power4.out" }, 0.65);
+    // Frame 0 already bold & energetic (thumbnail ready!)
+    tl.fromTo("#s1-beam", { scaleX: 0.7, opacity: 0.9 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "expo.out" }, 0);
+    tl.fromTo("#s1-w1", { scale: 1.06, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.35, ease: "expo.out" }, 0);
+    tl.fromTo("#s1-w2", { opacity: 0, y: 34, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 0.72);
 
-    // Transition from Beat 1 to Beat 2
-    tl.to("#s1-phase1", { opacity: 0, y: -36, scale: 0.96, duration: 0.4, ease: "power3.in" }, 2.85);
-    tl.to("#s1-seat-grid", { opacity: 0.18, y: 30, duration: 0.5, ease: "power2.out" }, 2.9);
+    // Whip out Beat 1 right into Beat 2 slam at 1.90s (matches sub-hit SFX!)
+    tl.to("#s1-slam1", { opacity: 0, scale: 0.84, filter: "blur(12px)", duration: 0.22, ease: "power3.in" }, 1.68);
+    tl.fromTo("#s1-slam2", { opacity: 0, scale: 1.32, filter: "blur(14px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.28, ease: "expo.out" }, 1.88);
 
-    tl.fromTo("#s1-phase2", { opacity: 0, y: 50 }, { opacity: 1, y: 0, duration: 0.6, ease: "power4.out" }, 3.15);
-    tl.fromTo("#s1-preview", { scale: 0.92, y: 44 }, { scale: 1.0, y: 0, duration: 0.85, ease: "power3.out" }, 3.25);
-    tl.to("#s1-preview", { scale: 1.04, y: -8, duration: 2.6, ease: "none" }, 4.1);
-
-    // Smooth exit right before scene end
-    tl.to("#s1-phase2", { opacity: 0, scale: 1.04, duration: 0.35, ease: "power2.in" }, 6.1);
+    // Zoom-through "NOT ANYMORE." into the 3D-tilted Polam Cinema Home screen!
+    tl.to("#s1-slam2", { opacity: 0, scale: 2.1, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 2.75);
+    tl.fromTo("#s1-ui-stage", { opacity: 0 }, { opacity: 1, duration: 0.16 }, 2.94);
+    tl.fromTo("#s1-ui-card",
+      { scale: 0.76, y: 120, rotateX: 22, rotateY: -16, filter: "blur(10px)" },
+      { scale: 1.0, y: 0, rotateX: 4, rotateY: 4, filter: "blur(0px)", duration: 0.65, ease: "expo.out" },
+      2.94
+    );
+    // Smooth dynamic sweep & fast whip-left exit at 4.30s -> Scene 2
+    tl.to("#s1-ui-card", { scale: 1.08, rotateY: -8, duration: 0.68, ease: "power1.inOut" }, 3.60);
+    tl.to("#s1-ui-card", { x: -1200, rotateY: -28, opacity: 0, filter: "blur(14px)", duration: 0.28, ease: "power3.in" }, 4.30);
 
     window.__timelines = window.__timelines || {};
     window.__timelines["scene-01-hook"] = tl;
