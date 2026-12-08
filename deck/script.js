@@ -21,79 +21,49 @@
   let current = 0;
   let scriptShowAll = false;
 
-  // General, kid-simple English speaker script (~4m 30s total incl. 50s video)
+  // General, ready-to-read English speaker script (~4m 30s total incl. 50s video)
   const slideScripts = [
     {
       title: 'Introduction',
       time: '~25s',
       speech:
-        'Hello everyone! We are here to pitch <strong>Polam Cinema</strong> — a smarter way to book movie tickets. Think of it like <strong>Agoda, but for cinema tickets</strong>. We do not build a new cinema; we make booking at existing cinemas much better. That is why this is an <strong>Incremental NPD</strong> — we improve how people already buy tickets so you can book with confidence before you pay.',
-      points: [
-        'Introduce Polam Cinema as a third-party booking platform (like Agoda for movies).',
-        'Explain Incremental NPD simply: improving existing cinema booking, not building a new hall.',
-        'Briefly introduce the 5 group members on screen.'
-      ]
+        'Hello everyone. Today we are presenting <strong>Polam Cinema</strong> — a smarter way to book movie tickets. Think of it like <strong>Agoda, but for cinema tickets</strong>. We are not building a new cinema; we are improving how people book tickets at existing cinemas. That is why this is an <strong>Incremental NPD</strong>. With Polam Cinema, you can book with confidence before you pay. On screen are our five group members.'
     },
     {
       title: 'Problem Statement',
       time: '~40s',
       speech:
-        'Right now, booking a movie seat feels like a guessing game. Existing apps only show flat little squares — you pay first and hope your seat is good. We asked <strong>113 moviegoers</strong>, and <strong>72.6%</strong> said they have regretted their seat after paying. Almost half worry the seat is too close or the angle is bad, and <strong>1 in 4</strong> do not know if the hall is packed or quiet. Plus, apps hide 15 to 20 minutes of ads.',
-      points: [
-        '72.6% regretted their seat after paying (n = 113 survey).',
-        '47.8% worry about bad angle or having no screen preview.',
-        '26.5% do not know if the hall is crowded or quiet, plus hidden pre-show ads.'
-      ]
+        'Right now, booking a movie seat feels like a guessing game. Existing cinema apps only show flat little squares, so you have to pay first and just hope your seat is good. We surveyed <strong>113 moviegoers</strong>, and <strong>72.6%</strong> said they have regretted their seat after paying. Almost half worry the seat is too close or the angle is bad, and <strong>1 in 4</strong> do not know if the hall is crowded or quiet. On top of that, apps hide 15 to 20 minutes of ads before the movie even starts.'
     },
     {
       title: 'The Solution',
       time: '~40s',
       speech:
-        'So how does Polam Cinema fix this? We give you <strong>three things before you pay</strong>. First, <strong>Ads &amp; Trailers Time</strong> plus a <strong>Live Crowd Meter</strong>, so you know when the movie actually starts and if the hall is quiet or filling up. Second, a <strong>Smart Seat Map</strong> showing standard seats, gold recliners, and exact screen distance. Third, an <strong>Interactive 3D Seat View</strong> — you literally see the screen from your seat before buying.',
-      points: [
-        'Tip: You can click any of the 3 images on this slide to enlarge it if needed.',
-        'Emphasize: Users book on Polam, then watch at a partner cinema.'
-      ]
+        'So how does Polam Cinema fix this? We give you <strong>three things before you pay</strong>. First, <strong>Ads and Trailers Time</strong> plus a <strong>Live Crowd Meter</strong>, so you know when the movie actually starts and whether the hall is quiet or filling up. Second, a <strong>Smart Seat Map</strong> that clearly separates standard seats from gold recliners and shows your exact distance to the screen. Third, an <strong>Interactive 3D Seat View</strong>, so you can see the screen from your seat before you pay — then simply watch the movie at a partner cinema.'
     },
     {
       title: 'Prototype Showcase (Video)',
       time: '~1m 05s',
       speech:
-        '<strong>Before pressing Play (~10s):</strong> "Instead of just talking about it, let\'s watch our 50-second demo showing the real Polam Cinema prototype in action."<br><br><em>[Press Play — 50s video with voiceover &amp; subtitles]</em><br><br><strong>After video (~5s):</strong> "Just like that — you check the crowd, see the 3D view, and book with zero guesswork. All data shown is simulated for demo and ready to connect to partner cinemas via API."',
-      points: [
-        'Let the 50-second video do the talking (no need to talk over it).',
-        'Mention the simulated data / partner API note right after it ends.'
-      ]
+        'Instead of just talking about it, let\'s watch our 50-second demo showing the real Polam Cinema prototype in action.<br><br><em>(Press Play and wait for the 50-second video to finish)</em><br><br>Just like that — you check the crowd, preview your seat in 3D, and book with zero guesswork. Please note that the data shown is simulated for this demo and is ready to connect to partner cinemas through an API.'
     },
     {
       title: 'Value Proposition',
       time: '~40s',
       speech:
-        'Here is why Polam stands out from apps like GSC or TGV. Regular apps only show empty or taken squares. Polam shows exact ad duration, live crowd level, seat distance, and a 3D seat view. Our survey of <strong>113 moviegoers</strong> proves people want this: <strong>99.1%</strong> love the Smart Seat Map, <strong>91.2%</strong> say 3D Seat View helps avoid bad seats, <strong>88.5%</strong> value the Crowd Meter, and <strong>94.7%</strong> want to use Polam Cinema.',
-      points: [
-        'Contrast "guess and hope" on existing apps vs. "verify before paying" on Polam.',
-        'Highlight the 94.7% purchase intent from our 113 respondents.'
-      ]
+        'Here is why Polam Cinema stands out from existing apps like GSC or TGV. Regular apps only show empty or taken squares, so moviegoers have to guess and hope. Polam shows exact ad duration, live crowd levels, seat distance, and a full 3D seat view. Our survey of <strong>113 moviegoers</strong> proves people want this: <strong>99.1%</strong> agree the Smart Seat Map makes choosing easier, <strong>91.2%</strong> say 3D Seat View helps avoid bad seats, <strong>88.5%</strong> value the Crowd Meter, and <strong>94.7%</strong> want to use Polam Cinema.'
     },
     {
       title: 'Target Market & Business Model',
       time: '~40s',
       speech:
-        'Who is this for? First, <strong>students and young adults aged 18 to 26</strong> — over half watch movies at least twice a month and book via apps. Second, <strong>groups of friends</strong> who find it hard to pick seats together. And why will partner cinemas join us? It gives them a free extra sales channel that fills quiet sessions — with <strong>zero software fee</strong>. Polam simply earns a small <strong>commission per ticket sold</strong>.',
-      points: [
-        'Target users: 18–26 young adults, group moviegoers, and comfort-focused viewers.',
-        'Win-win business model: pay-per-ticket commission, zero monthly fee for cinemas.'
-      ]
+        'Who are our target customers? First, <strong>students and young adults aged 18 to 26</strong>, where over half watch movies at least twice a month and book through apps. Second, <strong>groups of friends</strong> who find it hard to pick seats together, and viewers who care about comfort. For partner cinemas, joining Polam gives them a free extra sales channel that helps fill quiet sessions with <strong>zero monthly software fee</strong>. Polam simply earns a small <strong>commission for each ticket sold</strong>.'
     },
     {
       title: 'Closing & Q&A',
       time: '~20s',
       speech:
-        'To wrap up: <strong>See the crowd. See the view. Then pay.</strong> Backed by <strong>94.7%</strong> of surveyed moviegoers ready to use Polam Cinema, we make movie nights stress-free for audiences and profitable for partner cinemas. Thank you! We are happy to answer any questions.',
-      points: [
-        'Deliver the tagline clearly: "See the crowd. See the view. Then pay."',
-        'Smile, pause, and open the floor for Q&A.'
-      ]
+        'To wrap up: <strong>See the crowd. See the view. Then pay.</strong> Validated by 113 moviegoers with <strong>94.7%</strong> wanting to use Polam Cinema, we make movie nights stress-free for audiences and profitable for partner cinemas. Thank you for listening, and we are happy to answer any questions.'
     }
   ];
 
@@ -128,9 +98,6 @@
       scriptBody.innerHTML = `
         <div class="script-card">
           <p class="script-speech">${item.speech}</p>
-          <ul class="script-points">
-            ${item.points.map((p) => `<li>${p}</li>`).join('')}
-          </ul>
         </div>`;
     }
   }

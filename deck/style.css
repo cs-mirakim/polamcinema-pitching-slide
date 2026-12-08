@@ -1730,32 +1730,6 @@ button:disabled {
   font-weight: 700;
 }
 
-.script-points {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding-top: 4px;
-}
-
-.script-points li {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: var(--ink-secondary);
-  padding-left: 14px;
-  position: relative;
-}
-
-.script-points li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 5px;
-  height: 2px;
-  background: var(--accent);
-}
-
 /* =========================================================
    SEAMLESS 16:9 PRINT / EXPORT PDF (7 EXACT PAGES, ZERO BLANKS)
    ========================================================= */
