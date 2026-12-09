@@ -287,7 +287,7 @@
     renderScriptDrawer();
   });
 
-  // Seamless 16:9 Export PDF (ensures all lazy images are loaded before print)
+  // Seamless 16:9 Export PDF (ensures all images are decoded & painted before print)
   async function exportDeckToPdf() {
     if (scriptDrawer && !scriptDrawer.hidden) setScriptOpen(false);
     if (lightbox && !lightbox.hidden) closeLightbox();
@@ -297,16 +297,18 @@
     await Promise.all(
       imgs.map((img) => {
         if (img.loading === 'lazy') img.loading = 'eager';
-        if (img.complete && img.naturalWidth > 0) {
-          return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
-        }
-        return new Promise((resolve) => {
-          img.addEventListener('load', resolve, { once: true });
-          img.addEventListener('error', resolve, { once: true });
-          setTimeout(resolve, 2000);
-        });
+        const waitLoad =
+          img.complete && img.naturalWidth > 0
+            ? Promise.resolve()
+            : new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+                setTimeout(resolve, 2500);
+              });
+        return waitLoad.then(() => (img.decode ? img.decode().catch(() => {}) : undefined));
       })
     );
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     window.print();
   }
   exportPdfBtn?.addEventListener('click', exportDeckToPdf);
